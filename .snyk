@@ -1,0 +1,21 @@
+# Snyk (https://snyk.io) policy file, patches or ignores known vulnerabilities.
+version: v1.25.1
+ignore:
+  SNYK-JAVA-IOJSONWEBTOKEN-23387390:
+    - 'uk.gov.justice.service.hmpps:hmpps-kotlin-spring-boot-starter-test > io.jsonwebtoken:jjwt-impl@0.13.0': &test-jwt
+        reason: The affected JWE decryption path is not used. Court Hearing Event Receiver uses JJWT only to generate test fixture tokens.
+        expires: 2027-03-01T00:00:00.000Z
+    - 'uk.gov.justice.service.hmpps:hmpps-kotlin-spring-boot-starter-test > uk.gov.justice.service.hmpps:hmpps-kotlin-spring-boot-test-autoconfigure > io.jsonwebtoken:jjwt-impl@0.13.0': *test-jwt
+  SNYK-JAVA-JAKARTAVALIDATION-20936881:
+    - 'org.springframework.boot:spring-boot-starter-validation > org.springframework.boot:spring-boot-validation > org.hibernate.validator:hibernate-validator > jakarta.validation:jakarta.validation-api@3.1.1': &java-25
+        reason: The affected code path requires the Security Manager, which is permanently disabled on Java 25.
+        expires: 2027-03-01T00:00:00.000Z
+    - 'org.springdoc:springdoc-openapi-starter-webmvc-ui > org.springdoc:springdoc-openapi-starter-webmvc-api > org.springdoc:springdoc-openapi-starter-common > org.springframework.boot:spring-boot-validation > org.hibernate.validator:hibernate-validator > jakarta.validation:jakarta.validation-api@3.1.1': *java-25
+    - 'org.springdoc:springdoc-openapi-starter-webmvc-ui > org.springdoc:springdoc-openapi-starter-webmvc-api > org.springdoc:springdoc-openapi-starter-common > io.swagger.core.v3:swagger-core-jakarta > jakarta.validation:jakarta.validation-api@3.1.1': *java-25
+    - 'org.springdoc:springdoc-openapi-starter-webmvc-api > org.springdoc:springdoc-openapi-starter-common > org.springframework.boot:spring-boot-validation > org.hibernate.validator:hibernate-validator > jakarta.validation:jakarta.validation-api@3.1.1': *java-25
+    - 'org.springdoc:springdoc-openapi-starter-webmvc-api > org.springdoc:springdoc-openapi-starter-common > io.swagger.core.v3:swagger-core-jakarta > jakarta.validation:jakarta.validation-api@3.1.1': *java-25
+    - 'uk.gov.justice.service.hmpps:hmpps-kotlin-spring-boot-starter > uk.gov.justice.service.hmpps:hmpps-kotlin-spring-boot-autoconfigure > org.springdoc:springdoc-openapi-starter-common > org.springframework.boot:spring-boot-validation > org.hibernate.validator:hibernate-validator > jakarta.validation:jakarta.validation-api@3.1.1': *java-25
+    - 'uk.gov.justice.service.hmpps:hmpps-kotlin-spring-boot-starter > uk.gov.justice.service.hmpps:hmpps-kotlin-spring-boot-autoconfigure > org.springdoc:springdoc-openapi-starter-common > io.swagger.core.v3:swagger-core-jakarta > jakarta.validation:jakarta.validation-api@3.1.1': *java-25
+    - 'uk.gov.justice.service.hmpps:hmpps-kotlin-spring-boot-starter-test > uk.gov.justice.service.hmpps:hmpps-kotlin-spring-boot-test-autoconfigure > uk.gov.justice.service.hmpps:hmpps-kotlin-spring-boot-starter > uk.gov.justice.service.hmpps:hmpps-kotlin-spring-boot-autoconfigure > org.springdoc:springdoc-openapi-starter-common > org.springframework.boot:spring-boot-validation > org.hibernate.validator:hibernate-validator > jakarta.validation:jakarta.validation-api@3.1.1': *java-25
+    - 'uk.gov.justice.service.hmpps:hmpps-kotlin-spring-boot-starter-test > uk.gov.justice.service.hmpps:hmpps-kotlin-spring-boot-test-autoconfigure > uk.gov.justice.service.hmpps:hmpps-kotlin-spring-boot-starter > uk.gov.justice.service.hmpps:hmpps-kotlin-spring-boot-autoconfigure > org.springdoc:springdoc-openapi-starter-common > io.swagger.core.v3:swagger-core-jakarta > jakarta.validation:jakarta.validation-api@3.1.1': *java-25
+patch: {}
