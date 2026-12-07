@@ -12,6 +12,8 @@ configurations {
 }
 
 val awsSdkVersion = "1.12.797"
+extra["opentelemetry.version"] = "1.67.0"
+
 dependencies {
   implementation("org.springframework.boot:spring-boot-starter-webflux")
   implementation("uk.gov.justice.service.hmpps:hmpps-kotlin-spring-boot-starter:3.1.0")
@@ -27,10 +29,14 @@ dependencies {
   // Must implement springdoc-openapi-starter-webmvc-api to support Kotlin https://springdoc.org/#kotlin-support
   implementation("org.springdoc:springdoc-openapi-starter-webmvc-ui:3.2.0")
   testImplementation("org.springdoc:springdoc-openapi-starter-webmvc-api:3.2.0")
-  testImplementation("io.swagger.parser.v3:swagger-parser:2.1.49") {
+  testImplementation("io.swagger.parser.v3:swagger-parser-v3:2.1.49") {
     exclude(group = "io.swagger.core.v3")
   }
   testImplementation("uk.gov.justice.service.hmpps:hmpps-kotlin-spring-boot-starter-test:3.1.0")
+
+  constraints {
+    testImplementation("org.objenesis:objenesis:3.6")
+  }
 }
 
 tasks {
