@@ -1,5 +1,5 @@
 plugins {
-  id("uk.gov.justice.hmpps.gradle-spring-boot") version "11.1.4"
+  id("uk.gov.justice.hmpps.gradle-spring-boot") version "11.1.5"
   kotlin("plugin.spring") version "2.5.0"
 }
 
@@ -28,8 +28,8 @@ dependencies {
   // Open API Documentation (swagger)
   // Must implement springdoc-openapi-starter-webmvc-api to support Kotlin https://springdoc.org/#kotlin-support
   // Swagger Parser 2.x requires Swagger Core 2.x; Springdoc 3.2.1 upgrades it to 3.x.
-  implementation("org.springdoc:springdoc-openapi-starter-webmvc-ui:3.2.0")
-  testImplementation("org.springdoc:springdoc-openapi-starter-webmvc-api:3.2.0")
+  implementation("org.springdoc:springdoc-openapi-starter-webmvc-ui:3.3.0")
+  testImplementation("org.springdoc:springdoc-openapi-starter-webmvc-api:3.3.0")
   testImplementation("io.swagger.parser.v3:swagger-parser-v3:2.1.49") {
     exclude(group = "io.swagger.core.v3")
   }
