@@ -1,5 +1,5 @@
 plugins {
-  id("uk.gov.justice.hmpps.gradle-spring-boot") version "11.1.5"
+  id("uk.gov.justice.hmpps.gradle-spring-boot") version "11.1.6"
   kotlin("plugin.spring") version "2.5.0"
 }
 
@@ -17,19 +17,19 @@ extra["opentelemetry.version"] = "1.67.0"
 dependencies {
   implementation("org.springframework.boot:spring-boot-starter-webflux")
   implementation("uk.gov.justice.service.hmpps:hmpps-kotlin-spring-boot-starter:3.1.0")
-  implementation("uk.gov.justice.service.hmpps:hmpps-sqs-spring-boot-starter:7.6.0")
+  implementation("uk.gov.justice.service.hmpps:hmpps-sqs-spring-boot-starter:7.7.0")
 
   implementation("com.amazonaws:aws-java-sdk-sts:$awsSdkVersion")
   implementation("software.amazon.sns:sns-extended-client:2.1.0")
-  implementation("io.sentry:sentry-spring-boot-4-starter:8.68.0")
+  implementation("io.sentry:sentry-spring-boot-4-starter:8.69.0")
 
   implementation("com.jayway.jsonpath:json-path:3.0.0")
 
   // Open API Documentation (swagger)
   // Must implement springdoc-openapi-starter-webmvc-api to support Kotlin https://springdoc.org/#kotlin-support
   // Swagger Parser 2.x requires Swagger Core 2.x; Springdoc 3.2.1 upgrades it to 3.x.
-  implementation("org.springdoc:springdoc-openapi-starter-webmvc-ui:3.2.0")
-  testImplementation("org.springdoc:springdoc-openapi-starter-webmvc-api:3.2.0")
+  implementation("org.springdoc:springdoc-openapi-starter-webmvc-ui:3.3.0")
+  testImplementation("org.springdoc:springdoc-openapi-starter-webmvc-api:3.3.0")
   testImplementation("io.swagger.parser.v3:swagger-parser-v3:2.1.49") {
     exclude(group = "io.swagger.core.v3")
   }
